@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1240" viewBox="0 0 1920 1240" role="img" aria-labelledby="title description">
+  <title id="title">CardioSight whole-system architecture</title>
+  <desc id="description">Architecture diagram showing role-based browser portals, FastAPI services, database and job storage, five isolated machine-learning runners, and the patient-only local CardioGuide service.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#47616c"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#08766f"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #17313b; }
+      .title { font-size: 34px; font-weight: 700; }
+      .subtitle { font-size: 16px; fill: #4c626b; }
+      .section { font-size: 19px; font-weight: 700; }
+      .label { font-size: 16px; font-weight: 700; }
+      .body { font-size: 14px; }
+      .small { font-size: 12px; fill: #4c626b; }
+      .actor { fill: #ffffff; stroke: #728994; stroke-width: 2; }
+      .browser { fill: #eef4f7; stroke: #557789; stroke-width: 2.5; }
+      .api { fill: #e8f2f5; stroke: #347b91; stroke-width: 2.5; }
+      .module { fill: #ffffff; stroke: #6f9aa8; stroke-width: 1.7; }
+      .data { fill: #fff4e5; stroke: #ba7c2d; stroke-width: 2.2; }
+      .runner { fill: #f0edfa; stroke: #7967a6; stroke-width: 2; }
+      .guide { fill: #e8f5f0; stroke: #21836f; stroke-width: 2.2; }
+      .line { fill: none; stroke: #47616c; stroke-width: 2.2; marker-end: url(#arrow); }
+      .local { fill: none; stroke: #08766f; stroke-width: 2.4; stroke-dasharray: 8 6; marker-end: url(#arrowGreen); }
+      .boundary { fill: none; stroke: #347b91; stroke-width: 2.5; }
+      .mlboundary { fill: none; stroke: #7967a6; stroke-width: 2; stroke-dasharray: 9 6; }
+      .guideboundary { fill: none; stroke: #21836f; stroke-width: 2; stroke-dasharray: 9 6; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1920" height="1240" fill="#f8fafb"/>
+  <text x="54" y="58" class="title">CardioSight | Whole-System Architecture</text>
+  <text x="56" y="87" class="subtitle">Role-based care workflows, protected inference, five model runners, and patient-only CardioGuide</text>
+
+  <!-- User roles -->
+  <rect x="48" y="118" width="286" height="150" rx="14" class="actor"/>
+  <text x="70" y="148" class="section">Users</text>
+  <text x="72" y="181" class="label">Super admin</text>
+  <text x="72" y="204" class="body">Account provisioning</text>
+  <text x="72" y="232" class="label">Doctor</text>
+  <text x="72" y="253" class="small">Appointments, prescriptions, inference</text>
+
+  <rect x="48" y="286" width="286" height="88" rx="14" class="actor"/>
+  <text x="72" y="320" class="label">Patient</text>
+  <text x="72" y="346" class="body">Booking, own visits, CardioGuide and PDF</text>
+
+  <!-- Frontend -->
+  <rect x="390" y="126" width="495" height="164" rx="16" class="browser"/>
+  <text x="418" y="158" class="section">React + Vite browser application</text>
+  <text x="420" y="190" class="body">localhost:5173 | authenticated role-specific routes</text>
+  <rect x="420" y="211" width="197" height="54" rx="9" class="module"/>
+  <text x="437" y="234" class="label">Doctor portal</text>
+  <text x="437" y="254" class="small">5 models | appointments | prescriptions</text>
+  <rect x="640" y="211" width="215" height="54" rx="9" class="module"/>
+  <text x="657" y="234" class="label">Patient portal</text>
+  <text x="657" y="254" class="small">Book | appointments | CardioGuide</text>
+
+  <path d="M334 189 H390" class="line"/>
+  <path d="M334 330 H365 V240 H390" class="line"/>
+
+  <!-- Backend boundary -->
+  <rect x="350" y="330" width="1010" height="414" rx="18" class="boundary"/>
+  <rect x="372" y="316" width="470" height="32" fill="#f8fafb"/>
+  <text x="380" y="340" class="section">FastAPI backend | 127.0.0.1:8000</text>
+  <path d="M638 290 V330" class="line"/>
+
+  <!-- API modules -->
+  <rect x="380" y="368" width="210" height="112" rx="12" class="api"/>
+  <text x="398" y="396" class="label">Identity and access</text>
+  <text x="398" y="422" class="body">Authentication</text>
+  <text x="398" y="445" class="body">Doctor / patient role checks</text>
+  <text x="398" y="466" class="small">Owner-scoped records and files</text>
+
+  <rect x="610" y="368" width="218" height="112" rx="12" class="api"/>
+  <text x="628" y="396" class="label">Care workflow APIs</text>
+  <text x="628" y="422" class="body">Doctors and appointments</text>
+  <text x="628" y="445" class="body">Prescriptions and context</text>
+  <text x="628" y="466" class="small">One prescription per appointment</text>
+
+  <rect x="848" y="368" width="230" height="112" rx="12" class="api"/>
+  <text x="866" y="396" class="label">Inference API</text>
+  <text x="866" y="422" class="body">Validate upload and model key</text>
+  <text x="866" y="445" class="body">Queue, status, result history</text>
+  <text x="866" y="466" class="small">One active GPU run per process</text>
+
+  <rect x="1098" y="368" width="232" height="112" rx="12" class="api"/>
+  <text x="1116" y="396" class="label">CardioGuide / PDF</text>
+  <text x="1116" y="422" class="body">Patient-only local proxy</text>
+  <text x="1116" y="445" class="body">Safety PDF composition</text>
+  <text x="1116" y="466" class="small">Drug names sent for label retrieval</text>
+
+  <!-- Backend service connections -->
+  <path d="M617 238 V308 H715 V368" class="line"/>
+  <path d="M746 265 V304 H1215 V368" class="local"/>
+  <path d="M500 480 V516 H585" class="line"/>
+  <path d="M955 480 V516 H900" class="line"/>
+  <path d="M1215 480 V516 H1140" class="local"/>
+
+  <!-- Job lifecycle -->
+  <rect x="380" y="520" width="480" height="180" rx="12" class="module"/>
+  <text x="400" y="550" class="label">Inference job orchestration</text>
+  <rect x="402" y="574" width="93" height="45" rx="8" class="browser"/>
+  <text x="425" y="602" class="body">Queued</text>
+  <path d="M495 596 H526" class="line"/>
+  <rect x="530" y="574" width="93" height="45" rx="8" class="browser"/>
+  <text x="551" y="602" class="body">Running</text>
+  <path d="M623 596 H654" class="line"/>
+  <rect x="658" y="574" width="83" height="45" rx="8" class="browser"/>
+  <text x="675" y="602" class="body">Result</text>
+  <rect x="402" y="642" width="430" height="38" rx="8" fill="#f6f7f8" stroke="#9aaab0"/>
+  <text x="420" y="666" class="small">Completed or failed | explicit status and error | doctor-owned artifacts</text>
+
+  <!-- Prescription/PDF composition -->
+  <rect x="885" y="520" width="445" height="180" rx="12" class="module"/>
+  <text x="906" y="550" class="label">Prescription safety-document composer</text>
+  <text x="908" y="580" class="body">Saved prescription + patient context</text>
+  <text x="908" y="605" class="body">Local retrieved label excerpts</text>
+  <text x="908" y="630" class="body">Concise PDF, returned to owning patient</text>
+  <text x="908" y="665" class="small">No generative-model call for the safety PDF</text>
+
+  <!-- Data stores -->
+  <rect x="1410" y="330" width="460" height="414" rx="18" fill="none" stroke="#ba7c2d" stroke-width="2.5"/>
+  <rect x="1432" y="316" width="230" height="32" fill="#f8fafb"/>
+  <text x="1440" y="340" class="section">Persistence and storage</text>
+  <rect x="1440" y="370" width="400" height="142" rx="12" class="data"/>
+  <text x="1462" y="401" class="label">Application database</text>
+  <text x="1462" y="429" class="body">Users, doctor profiles, hospital</text>
+  <text x="1462" y="454" class="body">Appointments and prescriptions</text>
+  <text x="1462" y="479" class="body">Inference job metadata and status</text>
+  <rect x="1440" y="540" width="400" height="156" rx="12" class="data"/>
+  <text x="1462" y="572" class="label">Per-job file storage</text>
+  <text x="1462" y="600" class="body">Temporary input removed after run</text>
+  <text x="1462" y="625" class="body">Generated results and visualizations</text>
+  <text x="1462" y="650" class="body">Artifact allow-list + owner-checked URL</text>
+  <path d="M1360 425 H1400" class="line"/>
+  <path d="M1360 626 H1400" class="line"/>
+
+  <!-- Model runtime boundary -->
+  <rect x="350" y="795" width="1010" height="346" rx="18" class="mlboundary"/>
+  <rect x="374" y="780" width="500" height="32" fill="#f8fafb"/>
+  <text x="382" y="804" class="section">Isolated trained-model runners and checkpoints</text>
+  <text x="380" y="836" class="small">Model-specific preprocessing | configured Python environments | outputs returned to job storage</text>
+  <rect x="378" y="866" width="180" height="190" rx="12" class="runner"/>
+  <text x="396" y="897" class="label">ECG</text>
+  <text x="396" y="925" class="body">TensorFlow</text>
+  <text x="396" y="952" class="body">12-lead exam</text>
+  <text x="396" y="979" class="body">6 condition scores</text>
+  <text x="396" y="1024" class="small">CSV + waveform/score plots</text>
+
+  <rect x="574" y="866" width="180" height="190" rx="12" class="runner"/>
+  <text x="592" y="897" class="label">CheXNet</text>
+  <text x="592" y="925" class="body">DenseNet121</text>
+  <text x="592" y="952" class="body">10-crop image path</text>
+  <text x="592" y="979" class="body">14 class scores</text>
+  <text x="592" y="1024" class="small">Image and score plot</text>
+
+  <rect x="770" y="866" width="180" height="190" rx="12" class="runner"/>
+  <text x="788" y="897" class="label">PULSE</text>
+  <text x="788" y="925" class="body">DINOv2 + decoder</text>
+  <text x="788" y="952" class="body">5-fold ensemble</text>
+  <text x="788" y="979" class="body">RV / MYO / LV mask</text>
+  <text x="788" y="1024" class="small">NIfTI + overlays</text>
+
+  <rect x="966" y="866" width="180" height="190" rx="12" class="runner"/>
+  <text x="984" y="897" class="label">AI-CAC</text>
+  <text x="984" y="925" class="body">MONAI SwinUNETR</text>
+  <text x="984" y="952" class="body">DICOM CT series</text>
+  <text x="984" y="979" class="body">Mask + score output</text>
+  <text x="984" y="1024" class="small">NPZ + overlays</text>
+
+  <rect x="1162" y="866" width="180" height="190" rx="12" class="runner"/>
+  <text x="1180" y="897" class="label">EchoNet</text>
+  <text x="1180" y="925" class="body">R(2+1)D-18 +</text>
+  <text x="1180" y="952" class="body">DeepLabV3</text>
+  <text x="1180" y="979" class="body">EF + LV masks</text>
+  <text x="1180" y="1024" class="small">AVI + clip/frame outputs</text>
+
+  <path d="M955 700 V760 H850 V866" class="local"/>
+  <path d="M1090 700 V760 H1260 V866" class="local"/>
+  <path d="M1342 960 V1090 H1386 V626 H1400" class="line"/>
+  <text x="1100" y="1118" class="small">Model results / artifacts</text>
+
+  <!-- CardioGuide service -->
+  <rect x="1410" y="795" width="460" height="346" rx="18" class="guideboundary"/>
+  <rect x="1432" y="780" width="250" height="32" fill="#f8fafb"/>
+  <text x="1440" y="804" class="section">Local CardioGuide service</text>
+  <text x="1442" y="837" class="small">127.0.0.1:8001 | loopback-only upstream</text>
+  <rect x="1440" y="866" width="400" height="88" rx="12" class="guide"/>
+  <text x="1462" y="898" class="label">Local evidence and retrieval</text>
+  <text x="1462" y="925" class="body">BM25 search over medication-label corpus</text>
+  <rect x="1440" y="978" width="190" height="98" rx="12" class="guide"/>
+  <text x="1456" y="1008" class="label">Patient Q&amp;A</text>
+  <text x="1456" y="1034" class="small">Educational answer route</text>
+  <text x="1456" y="1057" class="small">Patient role required</text>
+  <rect x="1650" y="978" width="190" height="98" rx="12" class="guide"/>
+  <text x="1666" y="1008" class="label">Safety retrieval</text>
+  <text x="1666" y="1034" class="small">Drug-name query</text>
+  <text x="1666" y="1057" class="small">Short label excerpts</text>
+  <path d="M1640 954 V970 H1540 V978" class="local"/>
+  <path d="M1640 954 V970 H1745 V978" class="local"/>
+  <path d="M1330 610 H1384 V850 H1640 V866" class="local"/>
+  <path d="M1640 954 V1090 H1384 V620 H1330" class="local"/>
+
+  <!-- Legend -->
+  <line x1="58" y1="1182" x2="105" y2="1182" class="line"/>
+  <text x="116" y="1187" class="small">Authenticated API / data flow</text>
+  <line x1="365" y1="1182" x2="412" y2="1182" class="local"/>
+  <text x="423" y="1187" class="small">Local subprocess or loopback-only call</text>
+  <rect x="760" y="1171" width="24" height="20" rx="4" class="api"/>
+  <text x="794" y="1187" class="small">Application services</text>
+  <rect x="952" y="1171" width="24" height="20" rx="4" class="runner"/>
+  <text x="986" y="1187" class="small">ML runners</text>
+  <rect x="1110" y="1171" width="24" height="20" rx="4" class="data"/>
+  <text x="1144" y="1187" class="small">Persistence</text>
+  <rect x="1265" y="1171" width="24" height="20" rx="4" class="guide"/>
+  <text x="1299" y="1187" class="small">CardioGuide</text>
+  <text x="1650" y="1187" class="small">Academic prototype</text>
+</svg>

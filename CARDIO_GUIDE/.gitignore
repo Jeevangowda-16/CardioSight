@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+frontend/node_modules/
+frontend/dist/
+stage12_6_live_response.json
+stage12_9_live_response.json
+stage12_11_live_response.json
+stage12_14_live_response.json

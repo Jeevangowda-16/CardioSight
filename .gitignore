@@ -1,0 +1,77 @@
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local Python and JavaScript environments/build output
+**/venv/
+**/.venv/
+**/node_modules/
+**/dist/
+**/build/
+**/__pycache__/
+*.py[cod]
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.cache/
+**/.vscode/
+
+# Databases, logs, temporary files, and inference output
+*.db
+*.sqlite
+*.sqlite3
+*.log
+**/storage/
+**/outputs/
+**/logs/
+**/tmp/
+**/temp/
+**/coverage/
+
+# Datasets, clinical source material, generated retrieval assets, and media
+*.pdf
+*.zip
+*.7z
+*.rar
+*.csv
+*.npy
+*.npz
+*.jsonl
+*.faiss
+*.dcm
+*.nii
+*.nii.gz
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.onnx
+*.pkl
+*.pickle
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+*.bmp
+*.avi
+*.mp4
+*.mov
+*.ipynb
+CARDIO_GUIDE/cardio_labels/
+CARDIO_GUIDE/guidelines/
+CARDIO_GUIDE/indian data*/
+CARDIO_GUIDE/prevention and improvement/
+
+# Superseded local reports may contain demo credentials or personal details.
+CardioSight/*.md
+CardioSight/backend/requirements.txt
+standalone_pipelines/*/VERIFICATION_REPORT.md
