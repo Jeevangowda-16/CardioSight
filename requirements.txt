@@ -1,0 +1,2 @@
+-r CardioSight/backend/requirements-api.txt
+-r CARDIO_GUIDE/requirements.txt

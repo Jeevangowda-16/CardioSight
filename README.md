@@ -178,3 +178,19 @@ health professional. Do not submit identifiable patient records.
 No repository-wide license is provided. Before reusing or redistributing this
 code, verify the rights and attribution requirements for all included project
 and upstream-derived components.
+
+## Documentation index
+
+- [Master project context](MASTER_PROJECT_CONTEXT.md)
+- [System architecture](docs/SYSTEM_ARCHITECTURE.md)
+- [File architecture](docs/FILE_ARCHITECTURE.md)
+- [Model architecture](docs/MODEL_ARCHITECTURE.md)
+- [Model weight inventory](docs/MODEL_WEIGHTS.md)
+- [Model retraining guide](docs/MODEL_RETRAINING_GUIDE.md)
+- [Dataset guide](docs/DATASET_GUIDE.md)
+- [API documentation](docs/API_DOCUMENTATION.md)
+- [RAG documentation](docs/RAG_DOCUMENTATION.md)
+- [Model integration guide](docs/MODEL_INTEGRATION_GUIDE.md)
+- [Known issues](docs/KNOWN_ISSUES.md)
+- [Collaborator tasks](docs/COLLABORATOR_TASKS.md)
+- [Contributing](CONTRIBUTING.md)
